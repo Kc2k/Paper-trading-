@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cloud Paper Trading Lab V2</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#141c30;--muted:#9aa8c2;--line:#283550;--green:#39d98a;--red:#ff667d;--blue:#76a9ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf2ff;font:15px system-ui,Arial}
+header{padding:22px max(16px,calc((100% - 1100px)/2));background:#111a2c;border-bottom:1px solid var(--line)}
+h1{margin:0 0 6px;font-size:22px}p{color:var(--muted);margin:5px 0}
+main{max-width:1100px;margin:auto;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:12px}
+.k{color:var(--muted);font-size:12px}.v{font-size:23px;font-weight:700;margin-top:5px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
+.good{color:var(--green)}.bad{color:var(--red)}.pill{padding:4px 8px;border-radius:20px;background:#263753;font-size:12px}
+.small{font-size:12px;color:var(--muted)}button{background:#315eaa;color:white;border:0;padding:10px 14px;border-radius:9px;font-weight:600}
+#status{font-size:13px}.scroll{overflow:auto}
+</style></head>
+<body>
+<header><h1>Cloud Paper Trading Lab — V2</h1><p>Cloud-scheduled monitoring · Binance public market data · Virtual trades only</p></header>
+<main>
+<div class="card">
+  <span class="pill">CLOUD WORKER</span>
+  <p id="status">Loading latest cloud snapshot…</p>
+  <button onclick="loadState()">Refresh status</button>
+  <p class="small">The cloud workflow runs about every 5 minutes. GitHub may delay scheduled runs. This page does not need to stay open.</p>
+</div>
+<div class="grid">
+ <div class="card"><div class="k">Virtual balance</div><div class="v" id="balance">—</div></div>
+ <div class="card"><div class="k">Realized PnL</div><div class="v" id="pnl">—</div></div>
+ <div class="card"><div class="k">Open paper positions</div><div class="v" id="open">—</div></div>
+ <div class="card"><div class="k">Closed trades</div><div class="v" id="closed">—</div></div>
+</div>
+<div class="card"><h3>Market scan</h3><div class="scroll"><table><thead><tr><th>Symbol</th><th>Price</th><th>1H trend</th><th>RSI</th><th>Signal</th><th>Updated</th></tr></thead><tbody id="markets"><tr><td colspan="6">Waiting for cloud data…</td></tr></tbody></table></div></div>
+<div class="card"><h3>Open paper positions</h3><div class="scroll"><table><thead><tr><th>Symbol</th><th>Side</th><th>Entry</th><th>Stop</th><th>Target</th><th>Size</th><th>Unrealized PnL</th></tr></thead><tbody id="positions"><tr><td colspan="7">None</td></tr></tbody></table></div></div>
+<div class="card"><h3>Recent trade history</h3><div class="scroll"><table><thead><tr><th>Time</th><th>Symbol</th><th>Side</th><th>Entry</th><th>Exit</th><th>Net PnL</th><th>Reason</th></tr></thead><tbody id="history"><tr><td colspan="7">No trades yet</td></tr></tbody></table></div></div>
+<div class="card"><h3>Safety & limitations</h3><p>• No Binance account connection, API key, or real order endpoint is used.</p><p>• Paper simulation only. Results are educational and do not predict future performance.</p><p>• Free cloud scheduling is not guaranteed to execute at an exact minute or provide uninterrupted 24/7 service.</p><p>• To activate cloud monitoring, publish this project to a GitHub repository and enable Actions. Follow README.txt.</p></div>
+</main>
+<script>
+const money=n=>Number(n||0).toLocaleString(undefined,{style:'currency',currency:'USD',maximumFractionDigits:2});
+const fmt=n=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:5});
+async function loadState(){
+ const s=document.getElementById('status');s.textContent='Checking cloud snapshot…';
+ try{
+  const r=await fetch('./data/state.json?ts='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw new Error('Cloud state not found yet. Enable GitHub Actions and wait for the first run.');
+  const d=await r.json();
+  document.getElementById('balance').textContent=money(d.balance);
+  const p=document.getElementById('pnl');p.textContent=money(d.realized_pnl);p.className='v '+(d.realized_pnl>=0?'good':'bad');
+  document.getElementById('open').textContent=(d.positions||[]).length;
+  document.getElementById('closed').textContent=(d.history||[]).length;
+  s.textContent='Last cloud update: '+(d.updated_at||'not available')+' · '+(d.mode||'PAPER ONLY');
+  document.getElementById('markets').innerHTML=(d.markets||[]).map(x=>`<tr><td>${x.symbol}</td><td>${fmt(x.price)}</td><td>${x.trend||'—'}</td><td>${fmt(x.rsi)}</td><td>${x.signal||'WAIT'}</td><td>${x.updated||'—'}</td></tr>`).join('')||'<tr><td colspan="6">No market data</td></tr>';
+  document.getElementById('positions').innerHTML=(d.positions||[]).map(x=>`<tr><td>${x.symbol}</td><td>${x.side}</td><td>${fmt(x.entry)}</td><td>${fmt(x.stop)}</td><td>${fmt(x.target)}</td><td>${fmt(x.qty)}</td><td class="${x.unrealized_pnl>=0?'good':'bad'}">${money(x.unrealized_pnl)}</td></tr>`).join('')||'<tr><td colspan="7">No open positions</td></tr>';
+  document.getElementById('history').innerHTML=(d.history||[]).slice(-20).reverse().map(x=>`<tr><td>${x.closed_at||''}</td><td>${x.symbol}</td><td>${x.side}</td><td>${fmt(x.entry)}</td><td>${fmt(x.exit)}</td><td class="${x.pnl>=0?'good':'bad'}">${money(x.pnl)}</td><td>${x.reason}</td></tr>`).join('')||'<tr><td colspan="7">No closed trades</td></tr>';
+ }catch(e){s.textContent=e.message}
+}
+loadState();
+</script></body></html>
