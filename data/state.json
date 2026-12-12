@@ -1,0 +1,19 @@
+{
+ "balance": 1000.0,
+ "realized_pnl": 0.0,
+ "positions": [],
+ "history": [],
+ "markets": [
+  {
+   "symbol": "MBGUSDT",
+   "price": 0.1044,
+   "trend": "UP",
+   "rsi": 51.4,
+   "signal": "WAIT",
+   "updated": "2026-12-12 18:59 UTC"
+  }
+ ],
+ "last_sig": {},
+ "updated_at": "2026-12-12 18:59 UTC",
+ "mode": "PAPER ONLY \u00b7 backtest-filtered (1 coins)"
+}
