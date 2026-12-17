@@ -6,30 +6,30 @@
  "markets": [
   {
    "symbol": "MBGUSDT",
-   "price": 0.1012,
-   "trend": "DOWN",
-   "rsi": 40.6,
+   "price": 0.1016,
+   "trend": "SIDEWAYS",
+   "rsi": 50.6,
    "signal": "WAIT",
-   "updated": "2026-12-17 15:38 UTC"
+   "updated": "2026-12-17 19:58 UTC"
   },
   {
    "symbol": "TRUMPUSDT",
-   "price": 0.812,
+   "price": 0.799,
    "trend": "UP",
-   "rsi": 41.2,
+   "rsi": 37.8,
    "signal": "WAIT",
-   "updated": "2026-12-17 15:38 UTC"
+   "updated": "2026-12-17 19:58 UTC"
   },
   {
    "symbol": "FIGHTUSDT",
-   "price": 0.035372,
+   "price": 0.036372,
    "trend": "DOWN",
-   "rsi": 39.3,
+   "rsi": 51.4,
    "signal": "WAIT",
-   "updated": "2026-12-17 15:38 UTC"
+   "updated": "2026-12-17 19:58 UTC"
   }
  ],
  "last_sig": {},
- "updated_at": "2026-12-17 15:38 UTC",
+ "updated_at": "2026-12-17 19:58 UTC",
  "mode": "PAPER ONLY \u00b7 backtest-filtered (3 coins)"
 }
