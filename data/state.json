@@ -6,30 +6,30 @@
  "markets": [
   {
    "symbol": "WLDUSDT",
-   "price": 0.2557,
+   "price": 0.2627,
    "trend": "UP",
-   "rsi": 45.9,
+   "rsi": 64.7,
    "signal": "WAIT",
-   "updated": "2026-12-24 02:39 UTC"
+   "updated": "2026-12-24 09:23 UTC"
   },
   {
    "symbol": "SUIUSDT",
-   "price": 0.5713,
+   "price": 0.581,
    "trend": "UP",
-   "rsi": 52.1,
+   "rsi": 74.1,
    "signal": "WAIT",
-   "updated": "2026-12-24 02:39 UTC"
+   "updated": "2026-12-24 09:23 UTC"
   },
   {
    "symbol": "STRKUSDT",
-   "price": 0.05462,
+   "price": 0.05744,
    "trend": "UP",
-   "rsi": 45.8,
+   "rsi": 71.1,
    "signal": "WAIT",
-   "updated": "2026-12-24 02:39 UTC"
+   "updated": "2026-12-24 09:23 UTC"
   }
  ],
  "last_sig": {},
- "updated_at": "2026-12-24 02:39 UTC",
+ "updated_at": "2026-12-24 09:23 UTC",
  "mode": "PAPER ONLY \u00b7 backtest-filtered (3 coins)"
 }
