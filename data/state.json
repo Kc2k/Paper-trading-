@@ -6,14 +6,14 @@
  "markets": [
   {
    "symbol": "MBGUSDT",
-   "price": 0.1014,
+   "price": 0.1012,
    "trend": "DOWN",
-   "rsi": 49.9,
+   "rsi": 53.4,
    "signal": "WAIT",
-   "updated": "2026-12-29 11:37 UTC"
+   "updated": "2026-12-29 19:07 UTC"
   }
  ],
  "last_sig": {},
- "updated_at": "2026-12-29 11:37 UTC",
+ "updated_at": "2026-12-29 19:07 UTC",
  "mode": "PAPER ONLY \u00b7 backtest-filtered (1 coins)"
 }
